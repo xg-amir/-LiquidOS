@@ -1,0 +1,83 @@
+# Changelog
+
+## 1.0.2 — Bug fixes
+- Opening the keyboard (for example to rename a folder) no longer rebuilds the home screen and closes the folder: layout insets now ignore the keyboard.
+- Swiping down to scroll back up in the App Library no longer opens Search by accident.
+- Launching an app from Search now returns you to the home screen instead of leaving Search open.
+- Home widgets are told their real size, so they render correctly instead of at a default size.
+- Workflow: builds on every push and pull request on any branch, prepares/licenses the Android SDK, lint-checked with actionlint.
+
+## 1.0.1 — iOS-accurate positioning on every display
+- The whole layout is now defined in iOS points on a 390 x 844 reference screen and scaled to the real display, so icon size, grid spacing, dock, Search pill and page dots keep the same proportions on every phone, resolution and DPI.
+- Grid: 4 columns of 90 pt cells (60 pt icons, 30 pt gaps), 97 pt row pitch, up to 6 rows. Rows are top-anchored just under the status bar or camera cut-out; spare height on taller phones stays empty, as on iOS.
+- Dock icons sit exactly under the grid columns; the App Library and Search tiles use the same side margins.
+- Real safe areas (status bar, display cut-out, gesture bar or 3-button bar) are read from the system and the home screen re-lays itself out if they change.
+- Text uses fixed point-based sizes, so system font-size settings no longer shift the layout.
+- Shorter screens (for example 16:9) automatically shrink the whole layout so nothing overflows.
+
+## 1.0.0 — iOS 27 Liquid Glass look
+- iOS-style squircle icons (superellipse mask, adaptive icons filled edge to edge) with Default, Clear glass and Dark icon styles.
+- Liquid Glass material for the dock, Search pill, folders, widgets, menus and App Library: glass is drawn from a blurred copy of the wallpaper aligned to its screen position, with a tint veil, soft top reflection, a magnified lens rim (edge refraction approximation) and a specular edge. Like iOS 27, there are no motion-reactive highlights.
+- New Clear ↔ Tinted "Liquid Glass" slider, modelled on the iOS 27 control.
+- Multi-page home screen with swipe paging and page dots, a Search pill, and a floating glass dock (defaults to your Phone, Messages, Browser and Camera apps).
+- App Library page (last page) that groups apps into category tiles.
+- Folders: drop an icon onto the centre of another icon; tap to open, rename in the folder title.
+- Edit mode: long-press an icon for a context menu or long-press empty space for jiggle mode, with remove badges, drag to reorder, edge-hold to flip pages, and a Done button. The "+" button adds widgets, changes wallpaper and opens settings.
+- Swipe down on the home screen for Search. Apps open with a zoom animation from the icon.
+- Orientation locked to portrait; added the uninstall permission used by the context menu.
+- The old header clock and chip row were removed; settings live behind edit mode ("+").
+
+## 0.9.1 — Build fixes
+- Fixed two Kotlin compile errors: `EditText.singleLine` (not a Kotlin property; now `setSingleLine(true)`) and the app-drawer swipe handler call that omitted the required `onUp` argument.
+- Fixed the slider dialog value label, which was white text on a light dialog.
+- Added launcher icon (adaptive) and resources; the manifest had no icon.
+- Workflow: runs on every push and pull request (the old path filter skipped builds), adds concurrency, timeout, `--stacktrace` and a failure report upload.
+- gradle.properties: larger heap, parallel/caching, non-transitive R classes.
+- Repository layout: project files sit at the repository root (no extra `LiquidOSLauncher/` folder).
+
+## 0.9.0 — Detailed customization and quick panel
+- Reorganized appearance controls into clearly labeled glass, wallpaper, home, motion, performance, and advanced settings.
+- Added live SeekBar controls with Apply and Default actions for glass opacity, dock opacity, wallpaper blur, wallpaper dim, icon size, icon corner radius, and clock size.
+- Added six glass tint choices and adjustable four- or five-column home grids.
+- Added a Quick panel with shortcuts to Android connectivity, display, sound, battery, app-management, and system settings.
+- Kept Shizuku permission handling and the explicit, harmless root identity check from v0.8.0.
+- Updated documentation to distinguish settings shortcuts from direct system toggles.
+- Source only; Android build and Redmi 13 device validation are still required.
+
+## 0.6.0
+- Added a customization menu for glass material, transparency, tint, reflections, and edge highlights.
+- Added icon size and label visibility settings.
+- Added wallpaper blur control on Android 12 and newer.
+- Added custom photo wallpaper selection through Android's document picker.
+- Added a Root/Shizuku information panel that clearly explains privileged access is not yet integrated or required.
+- Improved wallpaper rendering as a dedicated background layer.
+
+
+## 0.5.0
+- Added native Android home-screen widget hosting with the system widget picker.
+- Supports up to two home widgets, including provider configuration flows and long-press removal.
+- Added seven built-in gradient wallpaper themes plus a shortcut to Android's wallpaper picker.
+- Home grid adapts its row count and icon spacing when widgets are added.
+- Added quick home-screen actions for Widgets and Wallpaper.
+
+## 0.4.0
+- Redmi 13-oriented home grid spacing and fixed icon positions.
+- Drag-and-drop app reordering and persistent dock pins.
+- Refined glass icon material.
+
+
+## 0.7.0 — Smooth glass and performance
+- Reworked glass surfaces with layered specular reflections, soft lower shading, and double edge highlights.
+- Wallpaper blur defaults to Medium and uses Android 12+ hardware RenderEffect on the wallpaper layer only.
+- Added Performance mode and independent Motion effects toggle.
+- Custom wallpapers now decode near display resolution instead of loading oversized originals into memory.
+- Enabled hardware acceleration explicitly.
+- Visual direction: modern HyperOS-inspired glass styling; not an exact HyperOS implementation.
+
+
+## 0.8.0 — Root / Shizuku permission integration
+- Added the official Shizuku / Sui API and provider.
+- Added runtime Shizuku permission request and live binder/identity status.
+- Added an explicit root identity test using only `su -c id`; no arbitrary shell-command UI.
+- Root and Shizuku remain optional; no elevated action is performed automatically.
+- Build and device testing are still required.
